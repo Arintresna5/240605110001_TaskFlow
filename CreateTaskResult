@@ -1,0 +1,18 @@
+
+package com.example.taskflow.domain
+
+sealed interface CreateTaskResult {
+
+    data class Success(
+        val task: Task
+    ) : CreateTaskResult
+
+    data class Failure(
+        val message: String
+    ) : CreateTaskResult
+}
+
+
+
+
+
