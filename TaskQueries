@@ -1,0 +1,36 @@
+
+package com.example.taskflow.domain
+
+object TaskQueries {
+
+    fun search(
+        tasks: List<Task>,
+        keyword: String
+    ): List<Task> {
+        val query = keyword.trim()
+
+        if (query.isEmpty()) return tasks
+
+        return tasks.filter {
+            it.title.contains(query, ignoreCase = true) ||
+                    it.description.contains(query, ignoreCase = true) ||
+                    it.tags.any { tag ->
+                        tag.contains(query, ignoreCase = true)
+                    }
+        }
+    }
+
+    fun filterByStatus(
+        tasks: List<Task>,
+        status: TaskStatus
+    ): List<Task> {
+        return tasks.filter { it.status == status }
+    }
+
+    fun filterByPriority(
+        tasks: List<Task>,
+        priority: TaskPriority
+    ): List<Task> {
+        return tasks.filter { it.priority == priority }
+    }
+}
