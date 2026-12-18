@@ -1,0 +1,11 @@
+package com.example.taskflow.domain
+
+data class Task(
+    override val id: String,
+    val title: String,
+    val description: String,
+    val priority: TaskPriority,
+    val status: TaskStatus,
+    val estimatedMinutes: Int,
+    val tags: List<String> = emptyList()
+) : Identifiable
