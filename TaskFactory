@@ -1,0 +1,43 @@
+
+package com.example.taskflow.domain
+
+object TaskFactory {
+
+    fun create(
+        id: String,
+        title: String,
+        description: String,
+        priority: TaskPriority,
+        estimatedMinutes: Int,
+        tags: List<String> = emptyList()
+    ): CreateTaskResult {
+
+        val cleanTitle = TaskValidator.cleanText(title)
+        val cleanDescription = TaskValidator.cleanText(description)
+        val cleanTags = TaskValidator.cleanTags(tags)
+
+        if (!TaskValidator.validateTitle(cleanTitle)) {
+            return CreateTaskResult.Failure(
+                "Judul harus terdiri dari 3 sampai 80 karakter."
+            )
+        }
+
+        if (!TaskValidator.validateEstimatedMinutes(estimatedMinutes)) {
+            return CreateTaskResult.Failure(
+                "Estimasi waktu harus antara 5 sampai 480 menit."
+            )
+        }
+
+        val task = Task(
+            id = id,
+            title = cleanTitle,
+            description = cleanDescription,
+            priority = priority,
+            status = TaskStatus.TODO,
+            estimatedMinutes = estimatedMinutes,
+            tags = cleanTags
+        )
+
+        return CreateTaskResult.Success(task)
+    }
+}
