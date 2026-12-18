@@ -1,0 +1,26 @@
+
+package com.example.taskflow.domain
+
+object TaskValidator {
+
+    fun validateTitle(title: String): Boolean {
+        val cleanTitle = title.trim()
+        return cleanTitle.length in 3..80
+    }
+
+    fun validateEstimatedMinutes(minutes: Int): Boolean {
+        return minutes in 5..480
+    }
+
+    fun cleanText(text: String): String {
+        return text.trim().replace(Regex("\\s+"), " ")
+    }
+
+    fun cleanTags(tags: List<String>): List<String> {
+        return tags.map {
+            it.trim()
+                .lowercase()
+                .replace(Regex("\\s+"), " ")
+        }.filter { it.isNotEmpty() }
+    }
+}
